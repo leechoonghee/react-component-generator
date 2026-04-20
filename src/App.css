@@ -627,6 +627,39 @@
   letter-spacing: 1px;
 }
 
+.viewport-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-viewport {
+  padding: 0.5rem 0.75rem;
+  background: #0a0e27;
+  border: 2px solid #00ff88;
+  border-radius: 0;
+  color: #00ff88;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.btn-viewport:hover {
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+  border-color: #00ffff;
+}
+
+.btn-viewport--active {
+  background: #00ff88;
+  color: #0a0e27;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.6);
+  border-color: #00ffff;
+}
+
 /* Preview */
 .preview-content {
   padding: 2rem;
