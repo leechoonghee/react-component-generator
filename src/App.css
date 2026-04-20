@@ -799,3 +799,36 @@
     align-items: flex-start;
   }
 }
+
+/* Streaming */
+.streaming-indicator {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #00ff88;
+  text-shadow: 0 0 8px rgba(0, 255, 136, 0.5);
+  animation: blink-text 1.2s ease-in-out infinite;
+}
+
+.streaming-cursor {
+  display: inline-block;
+  color: #00ff88;
+  text-shadow: 0 0 8px rgba(0, 255, 136, 0.7);
+  animation: blink-cursor 0.8s step-end infinite;
+  margin-left: 1px;
+}
+
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes blink-text {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.tab:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
