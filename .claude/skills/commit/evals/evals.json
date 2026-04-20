@@ -1,0 +1,23 @@
+{
+  "skill_name": "commit",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "커밋해줘",
+      "expected_output": "git diff를 분석하여 논리적 단위로 변경사항을 분류하고, feat/fix/refactor/chore 중 적절한 타입으로 한국어 커밋 메시지를 작성한 뒤 사용자에게 승인을 구하는 계획을 제시한다.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "지금까지 수정한 CSS 파일들 변경사항 정리해서 커밋해줘",
+      "expected_output": "App.css와 index.css의 변경사항을 분석하여 스타일 변경 내용을 요약한 한국어 커밋 메시지(style 또는 feat 타입)를 제안하고, 사용자 승인 후 커밋한다.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "변경사항 저장해줘. 큰 변경이면 여러 커밋으로 나눠줘",
+      "expected_output": "변경사항을 의미 있는 단위로 분류하고, 필요하면 여러 커밋으로 나누는 계획을 제시한다. 각 커밋에 적절한 타입과 한국어 메시지를 사용한다.",
+      "files": []
+    }
+  ]
+}
