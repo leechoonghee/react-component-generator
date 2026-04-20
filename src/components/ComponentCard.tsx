@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { GeneratedComponent } from '../types';
 import { LivePreview } from './LivePreview';
 import { CodeView } from './CodeView';
@@ -13,40 +13,53 @@ interface ComponentCardProps {
 type Tab = 'preview' | 'code';
 
 export function ComponentCard({ component, onRemove, onRegenerate, isLoading }: ComponentCardProps) {
-  const [activeTab, setActiveTab] = useState<Tab>('preview');
+  const [activeTab, setActiveTab] = useState<Tab>(component.isStreaming ? 'code' : 'preview');
   const [previewKey, setPreviewKey] = useState(0);
+
+  useEffect(() => {
+    if (!component.isStreaming && activeTab === 'code') {
+      // Keep code tab if user didn't switch manually — don't force switch
+    }
+  }, [component.isStreaming, activeTab]);
 
   return (
     <div className="component-card">
       <div className="card-header">
         <p className="card-prompt">{component.prompt}</p>
         <div className="card-actions">
-          <button
-            className="btn-refresh"
-            onClick={() => setPreviewKey((k) => k + 1)}
-            title="미리보기 새로고침"
-          >
-            ↻
-          </button>
-          <button
-            className="btn-regenerate"
-            onClick={() => onRegenerate(component.prompt)}
-            disabled={isLoading}
-          >
-            {isLoading ? '생성 중...' : '재생성'}
-          </button>
-          <button
-            className="btn-remove"
-            onClick={() => onRemove(component.id)}
-          >
-            삭제
-          </button>
+          {component.isStreaming ? (
+            <span className="streaming-indicator">생성 중...</span>
+          ) : (
+            <>
+              <button
+                className="btn-refresh"
+                onClick={() => setPreviewKey((k) => k + 1)}
+                title="미리보기 새로고침"
+              >
+                ↻
+              </button>
+              <button
+                className="btn-regenerate"
+                onClick={() => onRegenerate(component.prompt)}
+                disabled={isLoading}
+              >
+                {isLoading ? '생성 중...' : '재생성'}
+              </button>
+              <button
+                className="btn-remove"
+                onClick={() => onRemove(component.id)}
+              >
+                삭제
+              </button>
+            </>
+          )}
         </div>
       </div>
       <div className="card-tabs">
         <button
           className={`tab ${activeTab === 'preview' ? 'tab--active' : ''}`}
           onClick={() => setActiveTab('preview')}
+          disabled={!!component.isStreaming}
         >
           미리보기
         </button>
@@ -61,7 +74,7 @@ export function ComponentCard({ component, onRemove, onRegenerate, isLoading }: 
         {activeTab === 'preview' ? (
           <LivePreview key={previewKey} code={component.code} />
         ) : (
-          <CodeView code={component.code} />
+          <CodeView code={component.code} isStreaming={component.isStreaming} />
         )}
       </div>
     </div>
