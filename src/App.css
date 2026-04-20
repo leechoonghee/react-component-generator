@@ -187,6 +187,13 @@
   box-shadow: 0 0 20px rgba(0, 255, 200, 0.2);
 }
 
+.prompt-input-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
 .prompt-form::before {
   content: '';
   position: absolute;
@@ -226,6 +233,14 @@
 
 .prompt-textarea::placeholder {
   color: rgba(0, 255, 136, 0.3);
+}
+
+.prompt-char-count {
+  text-align: right;
+  font-size: 0.75rem;
+  color: rgba(0, 255, 136, 0.5);
+  font-family: 'Space Mono', monospace;
+  letter-spacing: 0.5px;
 }
 
 .btn-generate {

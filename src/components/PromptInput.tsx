@@ -31,18 +31,23 @@ export function PromptInput({ onGenerate, isLoading }: PromptInputProps) {
   return (
     <div className="prompt-section">
       <form onSubmit={handleSubmit} className="prompt-form">
-        <textarea
-          value={prompt}
-          onChange={(e) => setPrompt(e.target.value)}
-          placeholder="만들고 싶은 컴포넌트를 설명해주세요..."
-          className="prompt-textarea"
-          rows={3}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
-              handleSubmit(e);
-            }
-          }}
-        />
+        <div className="prompt-input-wrapper">
+          <textarea
+            value={prompt}
+            onChange={(e) => setPrompt(e.target.value)}
+            placeholder="만들고 싶은 컴포넌트를 설명해주세요..."
+            className="prompt-textarea"
+            rows={3}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+                handleSubmit(e);
+              }
+            }}
+          />
+          <div className="prompt-char-count">
+            {prompt.length} 자
+          </div>
+        </div>
         <button
           type="submit"
           className="btn-generate"
